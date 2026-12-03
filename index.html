@@ -41,9 +41,18 @@ details[open] summary{margin-bottom:12px;padding-bottom:10px;border-bottom:1px s
 .tot{display:flex;justify-content:space-between;align-items:center;margin-top:15px;padding-top:12px;border-top:1px solid var(--brd);font-size:1.1em;font-weight:700}
 .num{color:var(--grn);font-size:1.25em}
 @media(max-width:600px){.grid{grid-template-columns:1fr}}
+    #sky{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+body.light #sky{display:none}
+.star{position:absolute;background:#fff;border-radius:50%;animation:twinkle var(--d) ease-in-out infinite}
+.shoot{position:absolute;width:90px;height:2px;background:linear-gradient(90deg,#fff,transparent);opacity:0;transform:rotate(-35deg);animation:fall var(--fd) linear infinite;animation-delay:var(--dl)}
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
+@keyframes fall{0%{opacity:0;transform:translate(0,0) rotate(-35deg)}10%{opacity:1}35%{opacity:0;transform:translate(-450px,315px) rotate(-35deg)}100%{opacity:0}}
+
 </style>
 </head>
 <body>
+    <div id="sky"></div>
+
 <div class="box">
 <div class="top">
     <div class="brand">
@@ -402,6 +411,20 @@ async function login() {
 }
 
 async function logout() { await sb.auth.signOut(); }
+const sky = document.getElementById('sky');
+for (let i = 0; i < 70; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const sz = (Math.random() * 2 + 1) + 'px';
+    s.style.cssText = `width:${sz};height:${sz};top:${Math.random()*100}%;left:${Math.random()*100}%;--d:${2+Math.random()*4}s`;
+    sky.appendChild(s);
+}
+for (let i = 0; i < 4; i++) {
+    const sh = document.createElement('div');
+    sh.className = 'shoot';
+    sh.style.cssText = `top:${Math.random()*45}%;left:${30+Math.random()*70}%;--fd:${5+Math.random()*5}s;--dl:${i*2.5}s`;
+    sky.appendChild(sh);
+}
 
 setDay('thu');
 </script>
