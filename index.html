@@ -83,6 +83,8 @@ body.light #sky{display:none}
             <button class="sec" onclick="reg()">Регистрация</button>
         </div>
         <div id="uBox" class="auth" style="display:none">
+            <input id="nick" class="sv" placeholder="Игровой ник" oninput="autoSave()" style="width:130px;padding:4px 8px;font-size:.88em">
+
             <span id="uEm" style="color:var(--acc);font-weight:600"></span>
             <span id="st" style="font-size:.85em;color:var(--grn)"></span>
             <button id="admBtn" style="display:none;background:#8e24aa" onclick="toggleAdmin()">👑 Админка</button>
@@ -392,8 +394,9 @@ async function loadAdmin() {
         if (!detailsHtml) detailsHtml = '<span style="color:var(--mut)">Игрок ещё не ввёл ни одного ресурса (везде 0).</span>';
 
         const dt = new Date(row.updated_at).toLocaleString('ru-RU');
-        tb.innerHTML += `<tr onclick="const el=document.getElementById('det_${idx}');el.style.display=el.style.display==='none'?'table-row':'none'" style="border-bottom:1px solid rgba(128,128,128,.15);cursor:pointer" title="Нажмите, чтобы посмотреть ресурсы"><td style="padding:8px;font-weight:600">▶ ${row.email || 'Без email'}</td><td style="padding:8px;color:var(--grn);font-weight:700">${sum.toLocaleString('ru-RU')}</td><td style="padding:8px;color:var(--mut)">${dt}</td></tr><tr id="det_${idx}" style="display:none;background:rgba(142,36,170,.08)"><td colspan="3" style="padding:10px 14px;font-size:.88em">${detailsHtml}</td></tr>`;
-    });
+        const nick = (row.data && row.data.nick) ? `<b>${row.data.nick}</b> (${row.email})` : (row.email || 'Без email');
+tb.innerHTML += `<tr onclick="const el=document.getElementById('det_${idx}');el.style.display=el.style.display==='none'?'table-row':'none'" style="border-bottom:1px solid rgba(128,128,128,.15);cursor:pointer" title="Нажмите, чтобы посмотреть ресурсы"><td style="padding:8px">▶ ${nick}</td><td style="padding:8px;color:var(--grn);font-weight:700">${sum.toLocaleString('ru-RU')}</td><td style="padding:8px;color:var(--mut)">${dt}</td></tr><tr id="det_${idx}" style="display:none;background:rgba(142,36,170,.08)"><td colspan="3" style="padding:10px 14px;font-size:.88em">${detailsHtml}</td></tr>`;
+
 }
 
 
