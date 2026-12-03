@@ -389,7 +389,7 @@ async function loadAdmin() {
                         if (dayLines.length > 0) {
                 detailsHtml += `<div style="margin-bottom:8px"><div style="color:var(--acc);font-weight:700;margin-bottom:3px">${d.name} (${dayTotal.toLocaleString('ru-RU')} очк.)</div>${dayLines.join('')}</div>`;
             }
-        });
+       
 
         if (!detailsHtml) detailsHtml = '<span style="color:var(--mut)">Игрок ещё не ввёл ни одного ресурса (везде 0).</span>';
 
