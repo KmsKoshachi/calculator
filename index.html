@@ -24,6 +24,10 @@ details summary{font-size:1.1em;font-weight:700;color:var(--acc);cursor:pointer;
 details summary::after{content:'▼';font-size:.8em}
 details[open] summary::after{content:'▲'}
 details[open] summary{margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--brd)}
+    .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tab{background:var(--inp);color:var(--txt);border:1px solid var(--brd);padding:6px 12px;border-radius:8px;cursor:pointer;font-size:.9em;font-weight:600}
+.tab.active{background:var(--acc);color:#fff;border-color:var(--acc)}
+
 .hint{font-size:.85em;color:var(--mut);margin-bottom:12px;line-height:1.4}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:8px 20px}
 .row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid rgba(128,128,128,.12);gap:8px}
@@ -69,6 +73,20 @@ details[open] summary{margin-bottom:12px;padding-bottom:10px;border-bottom:1px s
             <tbody id="admTable"></tbody>
         </table>
     </div>
+        <div class="card">
+    <h2 style="color:var(--acc);margin-top:0">Калькулятор Турбочерепашки</h2>
+    <div id="dayTabs" class="tabs"></div>
+    <div class="hint" id="dayHint"><b>Ускорения</b> — в минутах. Параметры с плашкой <span class="x2">×2</span> дают удвоенные очки.</div>
+    <div id="tList" class="grid"></div>
+    <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+        <button onclick="calc()">Рассчитать</button>
+        <button class="sec" onclick="clrDay()">Очистить день</button>
+        <button class="sec" onclick="clrT()">Очистить неделю</button>
+    </div>
+    <div class="tot"><span id="dayLabel">Очки за день</span><span class="num" id="dayRes">0</span></div>
+    <div class="tot" style="border-top:none;margin-top:6px;padding-top:0"><span>Итого за всю неделю</span><span class="num" id="tRes">0</span></div>
+</div>
+
 </div>
 
 </div>
@@ -159,45 +177,98 @@ try {
 
 
 // Массив элементов ITEMS (i1 - i23) и отрисовка списка...
-const ITEMS = [
-    {id:'i1',n:'Ускорения общие',w:10,x2:0},
-    {id:'i2',n:'Ускорения строительства',w:20,x2:1},
-    {id:'i3',n:'Ускорения исследований',w:20,x2:1},
-    {id:'i4',n:'Ускорения тренировки (VIP 10)',w:10,x2:0},
-    {id:'i5',n:'Осколки легендарных героев',w:100,x2:1},
-    {id:'i6',n:'Осколки эпических героев',w:30,x2:0},
-    {id:'i7',n:'Осколки редких героев',w:10,x2:0},
-    {id:'i8',n:'Книги навыков',w:15,x2:0},
-    {id:'i9',n:'Клетки титана',w:50,x2:1},
-    {id:'i10',n:'Фрагменты эксклюзивного снаряжения',w:80,x2:1},
-    {id:'i11',n:'Камни усиления снаряжения',w:40,x2:0},
-    {id:'i12',n:'Руны усиления',w:25,x2:0},
-    {id:'i13',n:'Свитки призыва героев',w:200,x2:1},
-    {id:'i14',n:'Свитки призыва титанов',w:200,x2:1},
-    {id:'i15',n:'Зелья опыта героев',w:5,x2:0},
-    {id:'i16',n:'Зелья титана',w:5,x2:0},
-    {id:'i17',n:'Кристаллы энергии',w:30,x2:0},
-    {id:'i18',n:'Сундуки ресурсов (ур. 1)',w:10,x2:0},
-    {id:'i19',n:'Сундуки ресурсов (ур. 2)',w:25,x2:0},
-    {id:'i20',n:'Сундуки ресурсов (ур. 3)',w:50,x2:0},
-    {id:'i21',n:'Жетоны колеса фортуны',w:150,x2:1},
-    {id:'i22',n:'Билеты арены',w:50,x2:0},
-    {id:'i23',n:'Алмазы из наборов',w:1,x2:0}
+const DAYS = [
+    { id: 'mon', name: 'Пн • Стройка', items: [
+        {id:'m1',n:'Ускорения общие (мин)',w:10,x2:0},
+        {id:'m2',n:'Ускорения строительства (мин)',w:20,x2:1},
+        {id:'m3',n:'Чертежи зданий',w:500,x2:1},
+        {id:'m4',n:'Сундуки ресурсов (ур. 1)',w:10,x2:0},
+        {id:'m5',n:'Сундуки ресурсов (ур. 2)',w:25,x2:0},
+        {id:'m6',n:'Сундуки ресурсов (ур. 3)',w:50,x2:0}
+    ]},
+    { id: 'tue', name: 'Вт • Наука', items: [
+        {id:'tu1',n:'Ускорения общие (мин)',w:10,x2:0},
+        {id:'tu2',n:'Ускорения исследований (мин)',w:20,x2:1},
+        {id:'tu3',n:'Ядра технологий',w:1000,x2:1},
+        {id:'tu4',n:'Жетоны колеса фортуны',w:150,x2:1}
+    ]},
+    { id: 'wed', name: 'Ср • Герои', items: [
+        {id:'w1',n:'Купоны героя на призыв',w:40000,x2:1},
+        {id:'w2',n:'Жетоны продвинутого призыва',w:8000,x2:0},
+        {id:'w3',n:'Жетоны стандартного призыва',w:2000,x2:0},
+        {id:'w4',n:'Фрагмент легендарного героя',w:70000,x2:1},
+        {id:'w5',n:'Фрагмент эпического героя',w:9000,x2:0},
+        {id:'w6',n:'Фрагмент редкого героя',w:3000,x2:0},
+        {id:'w7',n:'Руководство навыков героя',w:2500,x2:0}
+    ]},
+    { id: 'thu', name: 'Чт • Войска', items: [
+        {id:'th1',n:'Ускорения общие (мин)',w:10,x2:0},
+        {id:'th2',n:'Ускорения тренировки (VIP 10)',w:10,x2:0},
+        {id:'th3',n:'Камни усиления снаряжения',w:40,x2:0},
+        {id:'th4',n:'Фрагменты экскл. снаряжения',w:80,x2:1}
+    ]},
+    { id: 'fri', name: 'Пт • Титаны', items: [
+        {id:'f1',n:'Свитки призыва титанов',w:200,x2:1},
+        {id:'f2',n:'Клетки титана',w:50,x2:1},
+        {id:'f3',n:'Зелья титана',w:5,x2:0},
+        {id:'f4',n:'Руны усиления',w:25,x2:0}
+    ]},
+    { id: 'sat', name: 'Сб • Битва', items: [
+        {id:'s1',n:'Ускорения общие (мин)',w:10,x2:0},
+        {id:'s2',n:'Ускорения лечения (мин)',w:20,x2:1},
+        {id:'s3',n:'Билеты арены',w:50,x2:0},
+        {id:'s4',n:'Кристаллы энергии',w:30,x2:0}
+    ]},
+    { id: 'sun', name: 'Вс • Итог', items: [
+        {id:'su1',n:'Алмазы из наборов',w:1,x2:0},
+        {id:'su2',n:'Ускорения общие (мин)',w:10,x2:0}
+    ]}
 ];
-const list = document.getElementById('tList');
-ITEMS.forEach(x => {
-    const b = x.x2 ? '<span class="x2">×2</span>' : '';
-    list.innerHTML += `<div class="row"><span>${x.n}${b}</span><input type="number" class="sv" id="${x.id}" value="0" min="0"></div>`;
+
+const ITEMS = DAYS.flatMap(d => d.items);
+let curDay = 'wed';
+
+const tabsEl = document.getElementById('dayTabs');
+DAYS.forEach(d => {
+    tabsEl.innerHTML += `<button type="button" class="tab" id="tab_${d.id}" onclick="setDay('${d.id}')">${d.name}</button>`;
 });
+tabsEl.innerHTML += `<button type="button" class="tab" id="tab_all" onclick="setDay('all')">Вся неделя</button>`;
+
+const list = document.getElementById('tList');
+DAYS.forEach(d => {
+    d.items.forEach(x => {
+        const b = x.x2 ? '<span class="x2">×2</span>' : '';
+        list.innerHTML += `<div class="row day-row" data-day="${d.id}"><span>${x.n}${b}</span><input type="number" class="sv" id="${x.id}" value="0" min="0"></div>`;
+    });
+});
+
+function setDay(dayId) {
+    curDay = dayId;
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('tab_' + dayId).classList.add('active');
+    document.querySelectorAll('.day-row').forEach(r => {
+        r.style.display = (dayId === 'all' || r.dataset.day === dayId) ? 'flex' : 'none';
+    });
+    const dObj = DAYS.find(d => d.id === dayId);
+    document.getElementById('dayLabel').innerText = dObj ? `Очки за ${dObj.name}` : 'Очки за выбранный день';
+    calc();
+}
 
 let user = null, tm = null;
 const v = id => parseInt(document.getElementById(id).value) || 0;
 const setT = (id, val) => document.getElementById(id).innerText = val.toLocaleString('ru-RU');
 
 function calc() {
-    let t = 0;
-    ITEMS.forEach(x => t += v(x.id) * x.w);
-    setT('tRes', t);
+    let weekSum = 0, daySum = 0;
+    DAYS.forEach(d => {
+        d.items.forEach(x => {
+            const pts = v(x.id) * x.w;
+            weekSum += pts;
+            if (curDay === 'all' || curDay === d.id) daySum += pts;
+        });
+    });
+    setT('dayRes', daySum);
+    setT('tRes', weekSum);
 
     const h1 = (v('hS1') - 1) * 6 + v('hP1'), h2 = (v('hS2') - 1) * 6 + 1;
     setT('hRes', h2 > h1 ? (h2 - h1) * 15 : 0);
@@ -223,7 +294,14 @@ function calc() {
     setT('eqRes', eq);
 }
 
+function clrDay() {
+    if (curDay === 'all') return clrT();
+    const dObj = DAYS.find(d => d.id === curDay);
+    if (dObj) dObj.items.forEach(x => document.getElementById(x.id).value = 0);
+    calc(); autoSave();
+}
 function clrT() { ITEMS.forEach(x => document.getElementById(x.id).value = 0); calc(); autoSave(); }
+
 function rst(ids, vals) { ids.forEach((id, i) => document.getElementById(id).value = vals[i]); calc(); autoSave(); }
 
 document.querySelectorAll('.sv').forEach(el => el.addEventListener('input', () => { calc(); autoSave(); }));
@@ -313,7 +391,7 @@ async function login() {
 
 async function logout() { await sb.auth.signOut(); }
 
-calc();
+setDay('wed');
 </script>
 </body>
 </html>
