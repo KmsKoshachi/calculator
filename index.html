@@ -126,10 +126,15 @@ details[open] summary{margin-bottom:12px;padding-bottom:10px;border-bottom:1px s
 </details>
 </div>
 <script>
-const SB_URL = 'https://acuxfwcmcpaceaqspkep.supabase.co';
+var SB_URL = 'https://acuxfwcmcpaceaqspkep.supabase.co';
+var SB_KEY = 'sb_publishable_mBpUHiGCfBgpUVuxyDnIhw_T8HvAPQO';
+var sb = null;
+try {
+    if (window.supabase) sb = window.supabase.createClient(SB_URL, SB_KEY);
+} catch (err) {
+    console.error('Ошибка Supabase:', err);
+}
 
-const SB_KEY = 'sb_publishable_mBpUHiGCfBgpUVuxyDnIhw_T8HvAPQO';
-const sb = supabase.createClient(SB_URL, SB_KEY);
 
 // Массив элементов ITEMS (i1 - i23) и отрисовка списка...
 const ITEMS = [
