@@ -47,10 +47,30 @@ details[open] summary{margin-bottom:12px;padding-bottom:10px;border-bottom:1px s
         <div id="uBox" class="auth" style="display:none">
             <span id="uEm" style="color:var(--acc);font-weight:600"></span>
             <span id="st" style="font-size:.85em;color:var(--grn)"></span>
+            <button id="admBtn" style="display:none;background:#8e24aa" onclick="toggleAdmin()">👑 Админка</button>
             <button class="sec" onclick="logout()">Выйти</button>
         </div>
         <button class="sec" onclick="document.body.classList.toggle('light')">🌙</button>
     </div>
+    <div id="adminPanel" class="card" style="display:none;border-color:#8e24aa">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+        <h2 style="color:#ba68c8;margin:0">👑 Сводка по игрокам</h2>
+        <button onclick="loadAdmin()" style="background:#8e24aa">Обновить список</button>
+    </div>
+    <div style="overflow-x:auto">
+        <table style="width:100%;border-collapse:collapse;font-size:.92em;text-align:left">
+            <thead>
+                <tr style="border-bottom:1px solid var(--brd);color:var(--mut)">
+                    <th style="padding:8px">Игрок (Email)</th>
+                    <th style="padding:8px">Очки Черепашки</th>
+                    <th style="padding:8px">Обновлено</th>
+                </tr>
+            </thead>
+            <tbody id="admTable"></tbody>
+        </table>
+    </div>
+</div>
+
 </div>
 
 <div class="card">
@@ -208,6 +228,8 @@ function rst(ids, vals) { ids.forEach((id, i) => document.getElementById(id).val
 
 document.querySelectorAll('.sv').forEach(el => el.addEventListener('input', () => { calc(); autoSave(); }));
 
+const ADMIN_EMAIL = 'ВАШ_АДМИН_EMAIL@MAIL.RU';
+
 function autoSave() {
     if (!user) return;
     document.getElementById('st').innerText = 'Сохранение...';
@@ -215,16 +237,47 @@ function autoSave() {
     tm = setTimeout(async () => {
         const d = {};
         document.querySelectorAll('.sv').forEach(el => d[el.id] = el.value);
-        const { error } = await sb.from('user_progress').upsert({ user_id: user.id, data: d });
+        const { error } = await sb.from('user_progress').upsert({
+            user_id: user.id,
+            email: user.email,
+            data: d,
+            updated_at: new Date().toISOString()
+        });
         document.getElementById('st').innerText = error ? 'Ошибка' : 'Сохранено ✓';
         setTimeout(() => document.getElementById('st').innerText = '', 2000);
     }, 1000);
+}
+
+function toggleAdmin() {
+    const p = document.getElementById('adminPanel');
+    p.style.display = p.style.display === 'none' ? 'block' : 'none';
+    if (p.style.display === 'block') loadAdmin();
+}
+
+async function loadAdmin() {
+    const tb = document.getElementById('admTable');
+    tb.innerHTML = '<tr><td colspan="3" style="padding:8px">Загрузка...</td></tr>';
+    const { data, error } = await sb.from('user_progress').select('email, data, updated_at').order('updated_at', { ascending: false });
+    if (error) return tb.innerHTML = `<tr><td colspan="3" style="color:red">${error.message}</td></tr>`;
+    tb.innerHTML = '';
+    data.forEach(row => {
+        let sum = 0;
+        if (row.data) ITEMS.forEach(x => sum += (parseInt(row.data[x.id]) || 0) * x.w);
+        const dt = new Date(row.updated_at).toLocaleString('ru-RU');
+        tb.innerHTML += `<tr style="border-bottom:1px solid rgba(128,128,128,.15)">
+            <td style="padding:8px;font-weight:600">${row.email || 'Без email'}</td>
+            <td style="padding:8px;color:var(--grn);font-weight:700">${sum.toLocaleString('ru-RU')}</td>
+            <td style="padding:8px;color:var(--mut)">${dt}</td>
+        </tr>`;
+    });
 }
 
 sb.auth.onAuthStateChange(async (e, s) => {
     user = s ? s.user : null;
     document.getElementById('aBox').style.display = user ? 'none' : 'flex';
     document.getElementById('uBox').style.display = user ? 'flex' : 'none';
+    document.getElementById('admBtn').style.display = (user && user.email === ADMIN_EMAIL) ? 'inline-block' : 'none';
+    if (!user) document.getElementById('adminPanel').style.display = 'none';
     if (user) {
         document.getElementById('uEm').innerText = user.email;
         const { data } = await sb.from('user_progress').select('data').eq('user_id', user.id).single();
@@ -236,6 +289,8 @@ sb.auth.onAuthStateChange(async (e, s) => {
             calc();
         }
     }
+});
+
 });
 
 async function reg() {
