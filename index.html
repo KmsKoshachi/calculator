@@ -291,8 +291,6 @@ sb.auth.onAuthStateChange(async (e, s) => {
     }
 });
 
-});
-
 async function reg() {
     if (!sb) return alert('Supabase не подключен.');
     const email = document.getElementById('em').value.trim();
