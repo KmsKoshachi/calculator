@@ -1,146 +1,104 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Калькулятор | Calculator Turtle Tortilla</title>
-    <script src="https://jsdelivr.net"></script>
-    <style>
-        :root {
-            --bg: #0f1115; --card: #181b22; --input: #232732;
-            --accent: #ff5722; --text: #f0f2f5; --muted: #9aa0a6;
-            --green: #4caf50; --border: #2c313d;
-        }
-        body.light {
-            --bg: #f4f6f8; --card: #ffffff; --input: #eef1f5;
-            --text: #1a1d24; --muted: #5f6368; --border: #dce0e6;
-        }
-        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 15px; transition: 0.2s; }
-        .container { max-width: 920px; margin: 0 auto; }
-        .topbar { display: flex; justify-content: space-between; align-items: center; background: var(--card); padding: 14px 20px; border-radius: 12px; border: 1px solid var(--border); margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
-        .brand { font-size: 1.3em; font-weight: 800; color: var(--accent); }
-        .auth-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-        input, select { background: var(--input); border: 1px solid var(--border); color: var(--text); padding: 7px 10px; border-radius: 6px; font-size: 0.95em; }
-        input[type="number"] { width: 110px; text-align: right; }
-        button { background: var(--accent); color: #fff; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-weight: 600; }
-        button.sec { background: #374151; }
-        .card, details { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin-bottom: 16px; }
-        details summary { font-size: 1.15em; font-weight: 700; color: var(--accent); cursor: pointer; list-style: none; display: flex; justify-content: space-between; }
-        details summary::after { content: '▼'; font-size: 0.8em; }
-        details[open] summary::after { content: '▲'; }
-        details[open] summary { margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
-        .hint { font-size: 0.85em; color: var(--muted); margin-bottom: 14px; line-height: 1.4; }
-        .turtle-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); gap: 10px 24px; }
-        .row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 1px solid rgba(128,128,128,0.12); gap: 8px; }
-        .badge { background: rgba(255,87,34,0.18); color: var(--accent); padding: 2px 6px; border-radius: 4px; font-size: 0.78em; font-weight: 700; margin-left: 5px; }
-        .total-box { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 1.15em; font-weight: 700; }
-        .total-num { color: var(--green); font-size: 1.3em; }
-        @media (max-width: 600px) { .turtle-grid { grid-template-columns: 1fr; } }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Калькулятор ресурсов</title>
+<script src="https://jsdelivr.net"></script>
+<style>
+:root{--bg:#0f1115;--card:#181b22;--inp:#232732;--acc:#ff5722;--txt:#f0f2f5;--mut:#9aa0a6;--grn:#4caf50;--brd:#2c313d}
+body.light{--bg:#f4f6f8;--card:#fff;--inp:#eef1f5;--txt:#1a1d24;--mut:#5f6368;--brd:#dce0e6}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--txt);margin:0;padding:15px}
+.box{max-width:900px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;background:var(--card);padding:14px 18px;border-radius:12px;border:1px solid var(--brd);margin-bottom:18px;flex-wrap:wrap;gap:10px}
+.brand{font-size:1.3em;font-weight:800;color:var(--acc)}
+.auth{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input,select{background:var(--inp);border:1px solid var(--brd);color:var(--txt);padding:7px 10px;border-radius:6px}
+input[type=number]{width:100px;text-align:right}
+button{background:var(--acc);color:#fff;border:none;padding:8px 14px;border-radius:6px;cursor:pointer;font-weight:600}
+button.sec{background:#374151}
+.card,details{background:var(--card);border:1px solid var(--brd);border-radius:12px;padding:16px 20px;margin-bottom:15px}
+details summary{font-size:1.1em;font-weight:700;color:var(--acc);cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+details summary::after{content:'▼';font-size:.8em}
+details[open] summary::after{content:'▲'}
+details[open] summary{margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--brd)}
+.hint{font-size:.85em;color:var(--mut);margin-bottom:12px;line-height:1.4}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:8px 20px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid rgba(128,128,128,.12);gap:8px}
+.x2{background:rgba(255,87,34,.18);color:var(--acc);padding:2px 6px;border-radius:4px;font-size:.78em;font-weight:700;margin-left:5px}
+.tot{display:flex;justify-content:space-between;align-items:center;margin-top:15px;padding-top:12px;border-top:1px solid var(--brd);font-size:1.1em;font-weight:700}
+.num{color:var(--grn);font-size:1.25em}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-<div class="container">
-    <div class="topbar">
-        <div class="brand">🔥 Calculator Turtle Tortilla</div>
-        <div class="auth-row">
-            <div id="authBox" class="auth-row">
-                <input type="email" id="email" placeholder="Email" style="width:150px">
-                <input type="password" id="pass" placeholder="Пароль" style="width:120px">
-                <button onclick="login()">Войти</button>
-                <button class="sec" onclick="register()">Регистрация</button>
-            </div>
-            <div id="userBox" class="auth-row" style="display:none">
-                <span id="uEmail" style="color:var(--accent);font-weight:600"></span>
-                <span id="saveStatus" style="font-size:0.85em;color:var(--green)"></span>
-                <button class="sec" onclick="logout()">Выйти</button>
-            </div>
-            <button class="sec" onclick="document.body.classList.toggle('light')">🌙</button>
+<div class="box">
+<div class="top">
+    <div class="brand">🔥 Калькулятор</div>
+    <div class="auth">
+        <div id="aBox" class="auth">
+            <input type="email" id="em" placeholder="Email" style="width:145px">
+            <input type="password" id="pw" placeholder="Пароль" style="width:115px">
+            <button onclick="login()">Войти</button>
+            <button class="sec" onclick="reg()">Регистрация</button>
         </div>
+        <div id="uBox" class="auth" style="display:none">
+            <span id="uEm" style="color:var(--acc);font-weight:600"></span>
+            <span id="st" style="font-size:.85em;color:var(--grn)"></span>
+            <button class="sec" onclick="logout()">Выйти</button>
+        </div>
+        <button class="sec" onclick="document.body.classList.toggle('light')">🌙</button>
     </div>
-
-    <h1>Калькулятор</h1>
-    <p class="hint">Все калькуляторы — черепашка и прокачка</p>
-
-    <div class="card">
-        <h2 style="color:var(--accent);margin-top:0">Калькулятор Турбочерепашки</h2>
-        <div class="hint">
-            <b>Ускорения</b> — данные вносятся в минутах.<br>
-            <b>Ускорения тренировки</b> — учтен бафф VIP 10 (6 солдатиков в минуту). Параметры с плашкой <span class="badge">×2</span> дают удвоенные очки.
-        </div>
-        <div id="turtleList" class="turtle-grid"></div>
-        <div style="margin-top:15px;display:flex;gap:10px">
-            <button onclick="calcAll()">Рассчитать</button>
-            <button class="sec" onclick="clearSection('turtleList')">Очистить</button>
-        </div>
-        <div class="total-box">
-            <span>Суммарная ценность ресурсов</span>
-            <span class="total-num" id="turtleRes">0</span>
-        </div>
-    </div>
-    <h2>Калькулятор прокачки</h2>
-
-    <!-- Калькуляторы звёзд, навыков, титанов и снаряжения -->
-    <details>
-        <summary>Звёзды легендарных героев</summary>
-        <!-- Форма расчета звёзд героев -->
-        <div class="total-box"><span>Нужно фрагментов героев</span><span class="total-num" id="heroRes">0</span></div>
-    </details>
-
-    <details>
-        <summary>Калькулятор навыков</summary>
-        <!-- Форма расчета навыков -->
-        <div class="total-box"><span>Всего нужно книг</span><span class="total-num" id="skillsRes">0</span></div>
-    </details>
-
-    <details>
-        <summary>Калькулятор титана (звёзды)</summary>
-        <!-- Форма расчета титанов -->
-        <div class="total-box"><span>Нужно клеток титана</span><span class="total-num" id="titanRes">0</span></div>
-    </details>
-
-    <details>
-        <summary>Эксклюзивное снаряжение</summary>
-        <!-- Форма расчета эксклюзивного снаряжения -->
-        <div class="total-box"><span>Нужно фрагментов снаряжения</span><span class="total-num" id="exRes">0</span></div>
-    </details>
-
-    <details>
-        <summary>Усиление легендарного снаряжения</summary>
-        <!-- Форма расчета усиления снаряжения -->
-        <div class="total-box"><span>Нужно фрагментов</span><span class="total-num" id="eqRes">0</span></div>
-    </details>
 </div>
 
-<script>
-    const SUPABASE_URL = 'https://supabase.co';
-    const SUPABASE_KEY = 'ВСТАВЬТЕ_СЮДА_ВАШ_КЛЮЧ_SB_PUBLISHABLE';
-    const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+<div class="card">
+    <h2 style="color:var(--acc);margin-top:0">Калькулятор Турбочерепашки</h2>
+    <div class="hint"><b>Ускорения</b> — в минутах. <b>Тренировка</b> — учтен бафф VIP 10. Плашка <span class="x2">×2</span> даёт удвоенные очки.</div>
+    <div id="tList" class="grid"></div>
+    <div style="margin-top:14px;display:flex;gap:10px">
+        <button onclick="calc()">Рассчитать</button>
+        <button class="sec" onclick="clrT()">Очистить</button>
+    </div>
+    <div class="tot"><span>Суммарная ценность ресурсов</span><span class="num" id="tRes">0</span></div>
+</div>
+<h2>Калькулятор прокачки</h2>
 
-    // Массив игровых предметов и логика расчета доступны в полном коде файла index.html
-    const TURTLE_ITEMS = [
-        { id: 'sp_gen', name: 'Ускорения общие', w: 10, x2: false },
-        { id: 'sp_bld', name: 'Ускорения строительства', w: 20, x2: true },
-        // Полный перечень предметов TURTLE_ITEMS и функции расчета calcAll(), clearSection(), resetHero(), saveCloud() и loadCloud() находятся в исходном коде
-    ];
+<details>
+    <summary>Звёзды легендарных героев</summary>
+    <div class="hint">Введите текущую звезду и лепесток, а также желаемое количество звёзд (1–10)</div>
+    <div class="row"><span>Текущая звезда</span><input type="number" class="sv" id="hS1" value="1" min="1" max="10"></div>
+    <div class="row"><span>Текущий лепесток (1–6)</span><input type="number" class="sv" id="hP1" value="1" min="1" max="6"></div>
+    <div class="row"><span>Желаемая звезда</span><input type="number" class="sv" id="hS2" value="10" min="1" max="10"></div>
+    <div style="margin-top:10px;display:flex;gap:10px">
+        <button onclick="calc()">Рассчитать</button>
+        <button class="sec" onclick="rst(['hS1','hP1','hS2'],[1,1,10])">Сбросить</button>
+    </div>
+    <div class="tot"><span>Нужно фрагментов героев</span><span class="num" id="hRes">0</span></div>
+</details>
 
-    const listEl = document.getElementById('turtleList');
-    TURTLE_ITEMS.forEach(item => {
-        const badge = item.x2 ? '<span class="badge">×2</span>' : '';
-        listEl.innerHTML += `<div class="row"><span>${item.name}${badge}</span><input type="number" class="save-field" id="${item.id}" value="0" min="0"></div>`;
-    });
-
-    function calcAll() {
-        let tSum = 0;
-        TURTLE_ITEMS.forEach(item => {
-            const v = parseInt(document.getElementById(item.id).value) || 0;
-            tSum += v * item.w;
-        });
-        document.getElementById('turtleRes').innerText = tSum.toLocaleString('ru-RU');
-        // Логика расчета для героев, навыков, титанов и снаряжения выполняется здесь
-    }
-
-    // Функции сброса, авторизации и синхронизации с Supabase
-    calcAll();
-</script>
-</body>
-</html>
+<details>
+    <summary>Калькулятор навыков</summary>
+    <div class="hint">Введите текущий и желаемый уровень каждого навыка (1–40)</div>
+    <div class="row"><span>Навык 1</span><div><input type="number" class="sv" id="k1a" value="1" min="1" max="40" style="width:65px"> → <input type="number" class="sv" id="k1b" value="40" min="1" max="40" style="width:65px"></div></div>
+    <div class="row"><span>Навык 2</span><div><input type="number" class="sv" id="k2a" value="1" min="1" max="40" style="width:65px"> → <input type="number" class="sv" id="k2b" value="40" min="1" max="40" style="width:65px"></div></div>
+    <div class="row"><span>Навык 3</span><div><input type="number" class="sv" id="k3a" value="1" min="1" max="40" style="width:65px"> → <input type="number" class="sv" id="k3b" value="40" min="1" max="40" style="width:65px"></div></div>
+    <div class="row"><span>Навык 4</span><div><input type="number" class="sv" id="k4a" value="1" min="1" max="40" style="width:65px"> → <input type="number" class="sv" id="k4b" value="40" min="1" max="40" style="width:65px"></div></div>
+    <div style="margin-top:10px;display:flex;gap:10px">
+        <button onclick="calc()">Рассчитать</button>
+        <button class="sec" onclick="rst(['k1a','k1b','k2a','k2b','k3a','k3b','k4a','k4b'],[1,40,1,40,1,40,1,40])">Сбросить</button>
+    </div>
+    <div class="tot"><span>Всего нужно книг</span><span class="num" id="kRes">0</span></div>
+</details>
+<!-- HTML-блоки калькуляторов титана, эксклюзивного и легендарного снаряжения -->
+<details>
+    <summary>Калькулятор титана (звёзды)</summary>
+    <!-- Элементы управления калькулятора титана -->
+</details>
+<details>
+    <summary>Эксклюзивное снаряжение</summary>
+    <!-- Элементы управления эксклюзивного снаряжения -->
+</details>
+<details>
+    <summary>Усиление легендарного снаряжения</summary>
+    <!-- Элементы управления легендарного снаряжения -->
+</details>
