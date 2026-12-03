@@ -27,7 +27,8 @@ details[open] summary{margin-bottom:12px;padding-bottom:10px;border-bottom:1px s
     .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
 .tab{background:var(--inp);color:var(--txt);border:1px solid var(--brd);padding:6px 12px;border-radius:8px;cursor:pointer;font-size:.9em;font-weight:600}
 .tab.active{background:var(--acc);color:#fff;border-color:var(--acc)}
-
+.wolf{display:inline-block;animation:wolfPulse 2.4s ease-in-out infinite;filter:drop-shadow(0 0 6px rgba(255,107,0,.6))}
+@keyframes wolfPulse{0%,100%{transform:scale(1) rotate(0deg)}50%{transform:scale(1.18) rotate(-4deg);filter:drop-shadow(0 0 12px rgba(255,107,0,.95))}}
 .hint{font-size:.85em;color:var(--mut);margin-bottom:12px;line-height:1.4}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:8px 20px}
 .row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid rgba(128,128,128,.12);gap:8px}
@@ -40,7 +41,7 @@ details[open] summary{margin-bottom:12px;padding-bottom:10px;border-bottom:1px s
 <body>
 <div class="box">
 <div class="top">
-    <div class="brand">🐺 {JOY} Rehab</div>
+    <div class="brand"><span class="wolf">🐺</span> (JOY) Rehab</div>
     <div class="auth">
         <div id="aBox" class="auth">
             <input type="email" id="em" placeholder="Email" style="width:145px">
