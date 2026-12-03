@@ -237,13 +237,24 @@ sb.auth.onAuthStateChange(async (e, s) => {
 });
 
 async function reg() {
-    const { error } = await sb.auth.signUp({ email: document.getElementById('em').value, password: document.getElementById('pw').value });
-    alert(error ? error.message : 'Успешно! Нажмите Войти.');
+    if (!sb) return alert('Supabase не подключен.');
+    const email = document.getElementById('em').value.trim();
+    const password = document.getElementById('pw').value;
+    if (!email) return alert('Введите Email!');
+    if (password.length < 6) return alert('Пароль должен быть минимум 6 символов!');
+    const { error } = await sb.auth.signUp({ email, password });
+    alert(error ? 'Ошибка: ' + error.message : 'Успешно! Нажмите «Войти».');
 }
+const register = reg;
+
 async function login() {
-    const { error } = await sb.auth.signInWithPassword({ email: document.getElementById('em').value, password: document.getElementById('pw').value });
-    if (error) alert(error.message);
+    if (!sb) return alert('Supabase не подключен.');
+    const email = document.getElementById('em').value.trim();
+    const password = document.getElementById('pw').value;
+    const { error } = await sb.auth.signInWithPassword({ email, password });
+    if (error) alert('Ошибка: ' + error.message);
 }
+
 async function logout() { await sb.auth.signOut(); }
 
 calc();
