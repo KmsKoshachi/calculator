@@ -403,9 +403,6 @@ function toggleDet(i) {
     el.style.display = el.style.display === 'none' ? 'table-row' : 'none';
 }
 
-}
-
-
 sb.auth.onAuthStateChange(async (e, s) => {
     user = s ? s.user : null;
     document.getElementById('aBox').style.display = user ? 'none' : 'flex';
