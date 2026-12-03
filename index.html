@@ -362,15 +362,53 @@ async function loadAdmin() {
     const { data, error } = await sb.from('user_progress').select('email, data, updated_at').order('updated_at', { ascending: false });
     if (error) return tb.innerHTML = `<tr><td colspan="3" style="color:red">${error.message}</td></tr>`;
     tb.innerHTML = '';
-    data.forEach(row => {
+
+    data.forEach((row, idx) => {
         let sum = 0;
-        if (row.data) ITEMS.forEach(x => sum += (parseInt(row.data[x.id]) || 0) * x.w);
+        let detailsHtml = '';
+
+        DAYS.forEach(d => {
+            let dayLines = [];
+            let dayTotal = 0;
+
+            d.items.forEach(x => {
+                const cnt = parseInt(row.data?.[x.id]) || 0;
+                if (cnt > 0) {
+                    const pts = cnt * x.w;
+                    sum += pts;
+                    dayTotal += pts;
+                    dayLines.push(`<div style="display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px dashed rgba(128,128,128,.2)">
+                        <span>${x.n}: <b>${cnt.toLocaleString('ru-RU')}</b></span>
+                        <span style="color:var(--grn)">+${pts.toLocaleString('ru-RU')}</span>
+                    </div>`);
+                }
+            });
+
+            if (dayLines.length > 0) {
+                detailsHtml += `<div style="margin-bottom:8px">
+                    <div style="color:var(--acc);font-weight:700;margin-bottom:3px">${d.name} (${dayTotal.toLocaleString('ru-RU')} очк.)</div>
+                    ${dayLines.join('')}
+                </div>`;
+            }
+        });
+
+        if (!detailsHtml) {
+            detailsHtml = '<span style="color:var(--mut)">Игрок ещё не ввёл ни одного ресурса (везде 0).</span>';
+        }
+
         const dt = new Date(row.updated_at).toLocaleString('ru-RU');
-        tb.innerHTML += `<tr style="border-bottom:1px solid rgba(128,128,128,.15)">
-            <td style="padding:8px;font-weight:600">${row.email || 'Без email'}</td>
+        tb.innerHTML += `
+        <tr onclick="const el=document.getElementById('det_${idx}');el.style.display=el.style.display==='none'?'table-row':'none'" style="border-bottom:1px solid rgba(128,128,128,.15);cursor:pointer" title="Нажмите, чтобы посмотреть ресурсы">
+            <td style="padding:8px;font-weight:600">▶ ${row.email || 'Без email'}</td>
             <td style="padding:8px;color:var(--grn);font-weight:700">${sum.toLocaleString('ru-RU')}</td>
             <td style="padding:8px;color:var(--mut)">${dt}</td>
+        </tr>
+        <tr id="det_${idx}" style="display:none;background:rgba(142,36,170,.08)">
+            <td colspan="3" style="padding:10px 14px;font-size:.88em">${detailsHtml}</td>
         </tr>`;
+    });
+}
+
     });
 }
 
