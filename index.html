@@ -43,19 +43,39 @@ details[open] summary{margin-bottom:12px;padding-bottom:10px;border-bottom:1px s
 .tot{display:flex;justify-content:space-between;align-items:center;margin-top:15px;padding-top:12px;border-top:1px solid var(--brd);font-size:1.1em;font-weight:700}
 .num{color:var(--grn);font-size:1.25em}
 @media(max-width:600px){.grid{grid-template-columns:1fr}}
-    #sky{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+   #sky{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 50% 15%,#1c2526 0%,#0b0d12 85%)}
 body.light #sky{display:none}
-.star{position:absolute;background:#fff;border-radius:50%;animation:twinkle var(--d) ease-in-out infinite}
-.shoot{position:absolute;width:90px;height:2px;background:linear-gradient(90deg,#fff,transparent);opacity:0;transform:rotate(-35deg);animation:fall var(--fd) linear infinite;animation-delay:var(--dl)}
-@keyframes twinkle{0%,100%{opacity:.2;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
-@keyframes fall{0%{opacity:0;transform:translate(0,0) rotate(-35deg)}10%{opacity:1}35%{opacity:0;transform:translate(-450px,315px) rotate(-35deg)}100%{opacity:0}}
+.flicker{animation:lamp 4s infinite}
+@keyframes lamp{0%,19%,21%,23%,25%,54%,56%,100%{opacity:.85}20%,24%,55%{opacity:.2}}
 
 </style>
 </head>
 <body>
     <div id="sky"></div>
 
-<div class="box">
+<div id="sky">
+    <svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;opacity:.42">
+        <defs>
+            <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#80cbc4" stop-opacity=".25"/>
+                <stop offset="100%" stop-color="#80cbc4" stop-opacity="0"/>
+            </linearGradient>
+        </defs>
+        <rect x="470" y="140" width="260" height="320" rx="6" fill="#090c10" stroke="#263238" stroke-width="6"/>
+        <line x1="535" y1="140" x2="535" y2="460" stroke="#263238" stroke-width="5"/>
+        <line x1="600" y1="140" x2="600" y2="460" stroke="#263238" stroke-width="5"/>
+        <line x1="665" y1="140" x2="665" y2="460" stroke="#263238" stroke-width="5"/>
+        <line x1="470" y1="245" x2="730" y2="245" stroke="#263238" stroke-width="5"/>
+        <line x1="470" y1="355" x2="730" y2="355" stroke="#263238" stroke-width="5"/>
+        <rect x="520" y="25" width="160" height="10" rx="4" fill="#80cbc4" class="flicker"/>
+        <polygon points="520,35 680,35 900,700 300,700" fill="url(#beam)" class="flicker"/>
+        <circle cx="240" cy="490" r="32" fill="#10151c"/>
+        <path d="M180,700 C180,550 300,550 300,700 Z" fill="#10151c"/>
+        <circle cx="960" cy="510" r="28" fill="#10151c"/>
+        <path d="M905,700 C905,565 1015,565 1015,700 Z" fill="#10151c"/>
+    </svg>
+</div>
+
 <div class="top">
     <div class="brand">
     <svg viewBox="0 0 64 64" width="36" height="36" style="overflow:visible">
@@ -445,22 +465,9 @@ async function login() {
 }
 
 async function logout() { await sb.auth.signOut(); }
-const sky = document.getElementById('sky');
-for (let i = 0; i < 70; i++) {
-    const s = document.createElement('div');
-    s.className = 'star';
-    const sz = (Math.random() * 2 + 1) + 'px';
-    s.style.cssText = `width:${sz};height:${sz};top:${Math.random()*100}%;left:${Math.random()*100}%;--d:${2+Math.random()*4}s`;
-    sky.appendChild(s);
-}
-for (let i = 0; i < 4; i++) {
-    const sh = document.createElement('div');
-    sh.className = 'shoot';
-    sh.style.cssText = `top:${Math.random()*45}%;left:${30+Math.random()*70}%;--fd:${5+Math.random()*5}s;--dl:${i*2.5}s`;
-    sky.appendChild(sh);
-}
 
-setDay('fri');
+
+setDay('sat');
 </script>
 </body>
 </html>
