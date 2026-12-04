@@ -17,10 +17,10 @@ body{font-family:system-ui,sans-serif;background:transparent;color:var(--txt);ma
 .top{display:flex;justify-content:space-between;align-items:center;background:var(--card);padding:14px 18px;border-radius:12px;border:1px solid var(--brd);margin-bottom:18px;flex-wrap:wrap;gap:10px}
 .brand{display:flex;align-items:center;gap:8px;font-size:1.3em;font-weight:800;color:var(--acc)}
 .wolf-eye{fill:#ff1744;animation:redEye 1.8s ease-in-out infinite}
-.steam{fill:#e0f2f1;opacity:0;animation:breath 2.6s ease-out infinite}
-.steam2{animation-delay:1.3s}
-@keyframes redEye{0%,100%{fill:#d50000;filter:drop-shadow(0 0 2px #ff1744)}50%{fill:#ff5252;filter:drop-shadow(0 0 7px #ff1744)}}
-@keyframes breath{0%{opacity:0;transform:translate(0,0) scale(.5)}30%{opacity:.75}100%{opacity:0;transform:translate(11px,-9px) scale(1.7)}}
+.steam-l{fill:#eceff1;opacity:0;animation:breathL 2.8s ease-out infinite}
+.steam-r{fill:#eceff1;opacity:0;animation:breathR 2.8s ease-out infinite 1.4s}
+@keyframes breathL{0%{opacity:0;transform:translate(0,0) scale(.4)}25%{opacity:.85}100%{opacity:0;transform:translate(-13px,-10px) scale(2)}}
+@keyframes breathR{0%{opacity:0;transform:translate(0,0) scale(.4)}25%{opacity:.85}100%{opacity:0;transform:translate(13px,-10px) scale(2)}}
 
 .auth{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 input,select{background:var(--inp);border:1px solid var(--brd);color:var(--txt);padding:7px 10px;border-radius:6px}
@@ -77,22 +77,34 @@ body.light #sky{display:none}
 </div>
 
 <div class="top">
-    <div class="brand">
-    <svg viewBox="0 0 64 64" width="36" height="36" style="overflow:visible">
-        <polygon points="12,8 22,24 10,32" fill="#37474f"/>
-        <polygon points="44,8 34,24 46,32" fill="#37474f"/>
-        <polygon points="14,12 20,22 13,27" fill="#78909c"/>
-        <polygon points="42,12 36,22 43,27" fill="#78909c"/>
-        <polygon points="10,28 28,18 46,28 42,46 28,56 14,46" fill="#455a64"/>
-        <polygon points="14,32 28,24 42,32 36,48 28,54 20,48" fill="#607d8b"/>
-        <polygon points="22,40 34,40 31,52 25,52" fill="#90a4ae"/>
-        <polygon points="25,48 31,48 28,54" fill="#111"/>
-        <polygon points="18,32 24,34 20,37" class="wolf-eye"/>
-        <polygon points="38,32 32,34 36,37" class="wolf-eye"/>
-        <circle cx="31" cy="51" r="3" class="steam"/>
-        <circle cx="33" cy="53" r="2.5" class="steam steam2"/>
+   <div class="brand">
+    <svg viewBox="0 0 64 64" width="42" height="42" style="overflow:visible;filter:drop-shadow(0 3px 6px rgba(0,0,0,.65))">
+        <defs>
+            <linearGradient id="furD" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#455a64"/><stop offset="100%" stop-color="#1c262b"/></linearGradient>
+            <linearGradient id="furL" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#90a4ae"/><stop offset="100%" stop-color="#546e7a"/></linearGradient>
+        </defs>
+        <polygon points="10,6 22,22 8,32" fill="#263238"/>
+        <polygon points="54,6 42,22 56,32" fill="#263238"/>
+        <polygon points="12,10 20,21 11,28" fill="#78909c"/>
+        <polygon points="52,10 44,21 53,28" fill="#78909c"/>
+        <polygon points="8,28 32,14 56,28 50,48 32,60 14,48" fill="url(#furD)"/>
+        <polygon points="8,28 22,24 18,44 14,48" fill="#37474f"/>
+        <polygon points="56,28 42,24 46,44 50,48" fill="#37474f"/>
+        <polygon points="22,24 32,14 42,24 36,38 28,38" fill="url(#furL)"/>
+        <polygon points="14,34 24,30 26,44 18,48" fill="#78909c"/>
+        <polygon points="50,34 40,30 38,44 46,48" fill="#78909c"/>
+        <polygon points="24,38 40,38 37,54 27,54" fill="#cfd8dc"/>
+        <polygon points="28,38 36,38 34,50 30,50" fill="#eceff1"/>
+        <polygon points="27,48 37,48 32,56" fill="#111"/>
+        <polygon points="29,49 35,49 32,51" fill="#546e7a"/>
+        <polygon points="17,31 25,34 20,37" class="wolf-eye"/>
+        <polygon points="47,31 39,34 44,37" class="wolf-eye"/>
+        <circle cx="29" cy="52" r="2.8" class="steam-l"/>
+        <circle cx="35" cy="52" r="2.8" class="steam-r"/>
     </svg>
     <span>(JOY) Rehab</span>
+</div>
+
 </div>
 
     <div class="auth">
