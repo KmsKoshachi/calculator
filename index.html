@@ -17,10 +17,13 @@ body{font-family:system-ui,sans-serif;background:transparent;color:var(--txt);ma
 .top{display:flex;justify-content:space-between;align-items:center;background:var(--card);padding:14px 18px;border-radius:12px;border:1px solid var(--brd);margin-bottom:18px;flex-wrap:wrap;gap:10px}
 .brand{display:flex;align-items:center;gap:8px;font-size:1.3em;font-weight:800;color:var(--acc)}
 .wolf-eye{fill:#ff1744;animation:redEye 1.8s ease-in-out infinite}
-.steam-l{fill:#eceff1;opacity:0;animation:breathL 2.8s ease-out infinite}
-.steam-r{fill:#eceff1;opacity:0;animation:breathR 2.8s ease-out infinite 1.4s}
-@keyframes breathL{0%{opacity:0;transform:translate(0,0) scale(.4)}25%{opacity:.85}100%{opacity:0;transform:translate(-13px,-10px) scale(2)}}
-@keyframes breathR{0%{opacity:0;transform:translate(0,0) scale(.4)}25%{opacity:.85}100%{opacity:0;transform:translate(13px,-10px) scale(2)}}
+.steam-l{fill:#ffffff;opacity:0;filter:blur(1.5px) drop-shadow(0 0 4px rgba(255,255,255,.8));animation:breathL 2.4s ease-out infinite}
+.steam-r{fill:#ffffff;opacity:0;filter:blur(1.5px) drop-shadow(0 0 4px rgba(255,255,255,.8));animation:breathR 2.4s ease-out infinite}
+.s-d1{animation-delay:.6s}
+.s-d2{animation-delay:1.2s}
+@keyframes breathL{0%{opacity:0;transform:translate(0,0) scale(.6)}20%{opacity:.95}65%{opacity:.6}100%{opacity:0;transform:translate(-18px,-12px) scale(2.8)}}
+@keyframes breathR{0%{opacity:0;transform:translate(0,0) scale(.6)}20%{opacity:.95}65%{opacity:.6}100%{opacity:0;transform:translate(18px,-12px) scale(2.8)}}
+
 
 .auth{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 input,select{background:var(--inp);border:1px solid var(--brd);color:var(--txt);padding:7px 10px;border-radius:6px}
@@ -99,8 +102,13 @@ body.light #sky{display:none}
         <polygon points="29,49 35,49 32,51" fill="#546e7a"/>
         <polygon points="17,31 25,34 20,37" class="wolf-eye"/>
         <polygon points="47,31 39,34 44,37" class="wolf-eye"/>
-        <circle cx="29" cy="52" r="2.8" class="steam-l"/>
-        <circle cx="35" cy="52" r="2.8" class="steam-r"/>
+       <circle cx="29" cy="52" r="3.5" class="steam-l"/>
+<circle cx="28" cy="53" r="3" class="steam-l s-d1"/>
+<circle cx="29" cy="52" r="3.2" class="steam-l s-d2"/>
+<circle cx="35" cy="52" r="3.5" class="steam-r"/>
+<circle cx="36" cy="53" r="3" class="steam-r s-d1"/>
+<circle cx="35" cy="52" r="3.2" class="steam-r s-d2"/>
+
     </svg>
     <span>(JOY) Rehab</span>
 </div>
