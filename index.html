@@ -50,6 +50,9 @@ details[open] summary{margin-bottom:12px;padding-bottom:10px;border-bottom:1px s
 body.light #sky{display:none}
 .flicker{animation:lamp 4s infinite}
 @keyframes lamp{0%,19%,21%,23%,25%,54%,56%,100%{opacity:.85}20%,24%,55%{opacity:.2}}
+.card{position:relative;overflow:hidden}
+.card::after{content:"ДОПУСК: РЕАБИЛИТАЦИЯ";position:absolute;top:16px;right:18px;transform:rotate(-8deg);font-size:.72em;font-weight:900;letter-spacing:1.5px;color:rgba(255,61,61,.32);border:2px double rgba(255,61,61,.32);border-radius:4px;padding:3px 9px;pointer-events:none;text-transform:uppercase}
+#adminPanel::after{display:none}
 
 </style>
 </head>
