@@ -57,6 +57,13 @@ body.light #sky{display:none}
 .ecg-bg{fill:none;stroke:rgba(255,23,68,.22);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ecg-line{fill:none;stroke:#ff1744;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:45 140;animation:ecgPulse 2.4s linear infinite;filter:drop-shadow(0 0 5px #ff1744)}
 @keyframes ecgPulse{0%{stroke-dashoffset:185;opacity:0}15%{opacity:1}85%{opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.glitch{position:relative;display:inline-block;animation:glitchMain 7s infinite}
+.glitch::before,.glitch::after{content:attr(data-text);position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;pointer-events:none}
+.glitch::before{color:#ff1744;animation:glitchTop 7s infinite}
+.glitch::after{color:#00e5ff;animation:glitchBot 7s infinite}
+@keyframes glitchMain{0%,93%,100%{transform:translate(0)}94%{transform:translate(-2px,1px) skewX(-6deg)}95%{transform:translate(2px,-1px) skewX(6deg)}96%{transform:translate(-1px,0)}97%{transform:translate(0)}}
+@keyframes glitchTop{0%,93%,100%{opacity:0}94%,96%{opacity:.85;transform:translate(-2px,-1px);clip-path:inset(0 0 55% 0)}95%{opacity:.85;transform:translate(2px,1px);clip-path:inset(10% 0 40% 0)}}
+@keyframes glitchBot{0%,93%,100%{opacity:0}94%,96%{opacity:.85;transform:translate(2px,1px);clip-path:inset(55% 0 0 0)}95%{opacity:.85;transform:translate(-2px,-1px);clip-path:inset(40% 0 10% 0)}}
 
 </style>
 </head>
@@ -117,7 +124,7 @@ body.light #sky{display:none}
 <circle cx="35" cy="52" r="3.2" class="steam-r s-d2"/>
 
     </svg>
-    <span>(JOY) Rehab</span>
+    <span class="glitch" data-text="(JOY) Rehab">(JOY) Rehab</span>
        <svg class="ecg" viewBox="0 0 110 32">
     <polyline class="ecg-bg" points="0,18 22,18 28,12 34,18 42,18 47,4 53,29 59,10 64,18 74,18 80,13 86,18 110,18"/>
     <polyline class="ecg-line" points="0,18 22,18 28,12 34,18 42,18 47,4 53,29 59,10 64,18 74,18 80,13 86,18 110,18"/>
