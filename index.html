@@ -53,6 +53,10 @@ body.light #sky{display:none}
 .card{position:relative;overflow:hidden}
 .card::after{content:"ДОПУСК: РЕАБИЛИТАЦИЯ";position:absolute;top:16px;right:18px;transform:rotate(-8deg);font-size:.72em;font-weight:900;letter-spacing:1.5px;color:rgba(255,61,61,.32);border:2px double rgba(255,61,61,.32);border-radius:4px;padding:3px 9px;pointer-events:none;text-transform:uppercase}
 #adminPanel::after{display:none}
+.ecg{width:85px;height:28px;margin-left:6px;overflow:visible}
+.ecg-bg{fill:none;stroke:rgba(255,23,68,.22);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ecg-line{fill:none;stroke:#ff1744;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:45 140;animation:ecgPulse 2.4s linear infinite;filter:drop-shadow(0 0 5px #ff1744)}
+@keyframes ecgPulse{0%{stroke-dashoffset:185;opacity:0}15%{opacity:1}85%{opacity:1}100%{stroke-dashoffset:0;opacity:0}}
 
 </style>
 </head>
@@ -114,6 +118,11 @@ body.light #sky{display:none}
 
     </svg>
     <span>(JOY) Rehab</span>
+       <svg class="ecg" viewBox="0 0 110 32">
+    <polyline class="ecg-bg" points="0,18 22,18 28,12 34,18 42,18 47,4 53,29 59,10 64,18 74,18 80,13 86,18 110,18"/>
+    <polyline class="ecg-line" points="0,18 22,18 28,12 34,18 42,18 47,4 53,29 59,10 64,18 74,18 80,13 86,18 110,18"/>
+</svg>
+
 </div>
 
 </div>
