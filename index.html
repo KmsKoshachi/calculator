@@ -64,6 +64,13 @@ body.light #sky{display:none}
 @keyframes glitchMain{0%,93%,100%{transform:translate(0)}94%{transform:translate(-2px,1px) skewX(-6deg)}95%{transform:translate(2px,-1px) skewX(6deg)}96%{transform:translate(-1px,0)}97%{transform:translate(0)}}
 @keyframes glitchTop{0%,93%,100%{opacity:0}94%,96%{opacity:.85;transform:translate(-2px,-1px);clip-path:inset(0 0 55% 0)}95%{opacity:.85;transform:translate(2px,1px);clip-path:inset(10% 0 40% 0)}}
 @keyframes glitchBot{0%,93%,100%{opacity:0}94%,96%{opacity:.85;transform:translate(2px,1px);clip-path:inset(55% 0 0 0)}95%{opacity:.85;transform:translate(-2px,-1px);clip-path:inset(40% 0 10% 0)}}
+.cam-hud{position:fixed;top:14px;left:16px;z-index:0;pointer-events:none;font-family:monospace;font-size:.78em;letter-spacing:1.2px;color:rgba(128,203,196,.55);display:flex;align-items:center;gap:8px;user-select:none}
+.rec-dot{width:8px;height:8px;border-radius:50%;background:#ff1744;box-shadow:0 0 8px #ff1744;animation:recBlink 1.2s steps(2) infinite}
+.scanlines{position:fixed;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0px,rgba(0,0,0,.18) 1px,transparent 1px,transparent 3px)}
+body.light .cam-hud,body.light .scanlines{display:none}
+<div class="scanlines"></div>
+<div class="cam-hud"><span class="rec-dot"></span><span>REC | КАМ-04: ПАЛАТА РЕАБИЛИТАЦИИ</span><span id="camTime"></span></div>
+@media(max-width:1180px){.cam-hud{position:static;margin-bottom:8px;justify-content:center}}
 
 </style>
 </head>
@@ -510,8 +517,12 @@ async function login() {
 
 async function logout() { await sb.auth.signOut(); }
 
+setInterval(() => {
+    const el = document.getElementById('camTime');
+    if (el) el.innerText = '• ' + new Date().toLocaleTimeString('ru-RU');
+}, 1000);
 
-setDay('sat');
+setDay('mon');
 </script>
 </body>
 </html>
