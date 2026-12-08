@@ -162,7 +162,11 @@ body.light .cam-hud,body.light .scanlines{display:none}
     <div id="adminPanel" class="card" style="display:none;border-color:#8e24aa">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
         <h2 style="color:#ba68c8;margin:0">👑 Сводка по игрокам</h2>
-        <button onclick="loadAdmin()" style="background:#8e24aa">Обновить список</button>
+        <div style="display:flex;gap:8px">
+    <button onclick="loadAdmin()" style="background:#8e24aa">Обновить список</button>
+    <button style="background:#d32f2f" onclick="resetAllWeek()">🔄 Сбросить неделю у всех</button>
+</div>
+
     </div>
     <div style="overflow-x:auto">
         <table style="width:100%;border-collapse:collapse;font-size:.92em;text-align:left">
@@ -513,6 +517,17 @@ async function loadAdmin() {
 function toggleDet(i) {
     const el = document.getElementById('det_' + i);
     el.style.display = el.style.display === 'none' ? 'table-row' : 'none';
+}
+async function resetAllWeek() {
+    if (!confirm('Точно обнулить очки за неделю у ВСЕХ игроков альянса? (Игровые ники сохранятся)')) return;
+    const { data } = await sb.from('user_progress').select('user_id, data');
+    for (const r of (data || [])) {
+        const cleanData = r.data?.nick ? { nick: r.data.nick } : {};
+        await sb.from('user_progress').update({ data: cleanData, updated_at: new Date().toISOString() }).eq('user_id', r.user_id);
+    }
+    clrT();
+    loadAdmin();
+    alert('Новая неделя начата — очки у всех игроков обнулены!');
 }
 
 sb.auth.onAuthStateChange(async (e, s) => {
