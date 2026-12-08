@@ -69,6 +69,7 @@ body.light #sky{display:none}
 .scanlines{position:fixed;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0px,rgba(0,0,0,.18) 1px,transparent 1px,transparent 3px)}
 body.light .cam-hud,body.light .scanlines{display:none}
 @media(max-width:1180px){.cam-hud{position:static;margin-bottom:8px;justify-content:center}}
+.ecg.fast .ecg-line{animation-duration:.85s;filter:drop-shadow(0 0 9px #ff1744);stroke-width:2.8}
 
 </style>
 </head>
@@ -534,6 +535,16 @@ setInterval(() => {
     const el = document.getElementById('camTime');
     if (el) el.innerText = '• ' + new Date().toLocaleTimeString('ru-RU');
 }, 1000);
+let ecgTm;
+function boostEcg() {
+    const el = document.querySelector('.ecg');
+    if (!el) return;
+    el.classList.add('fast');
+    clearTimeout(ecgTm);
+    ecgTm = setTimeout(() => el.classList.remove('fast'), 2200);
+}
+document.addEventListener('input', e => { if (e.target.classList.contains('sv')) boostEcg(); });
+document.addEventListener('click', e => { if (e.target.classList.contains('tab')) boostEcg(); });
 
 setDay('mon');
 </script>
