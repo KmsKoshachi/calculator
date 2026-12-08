@@ -449,11 +449,11 @@ function toggleAdmin() {
 async function loadAdmin() {
     const tb = document.getElementById('admTable');
     tb.innerHTML = '<tr><td colspan="3" style="padding:8px">Загрузка...</td></tr>';
-    const { data, error } = await sb.from('user_progress').select('email, data, updated_at').order('updated_at', { ascending: false });
+    const { data, error } = await sb.from('user_progress').select('email, data, updated_at');
     if (error) return tb.innerHTML = `<tr><td colspan="3" style="color:red">${error.message}</td></tr>`;
-    tb.innerHTML = '';
 
-    data.forEach((row, idx) => {
+    let clanTotal = 0;
+    const rows = data.map(row => {
         let sum = 0;
         let detailsHtml = '';
 
@@ -462,28 +462,47 @@ async function loadAdmin() {
             let dayTotal = 0;
 
             d.items.forEach(x => {
-                const cnt = parseInt(row.data?.[x.id]) || 0;
+                const cnt = parseInt(row.data && row.data[x.id]) || 0;
                 if (cnt > 0) {
                     const pts = cnt * x.w;
                     sum += pts;
                     dayTotal += pts;
-                    dayLines.push(`<div style="display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px dashed rgba(128,128,128,.2)">
-                        <span>${x.n}: <b>${cnt.toLocaleString('ru-RU')}</b></span>
-                        <span style="color:var(--grn)">+${pts.toLocaleString('ru-RU')}</span>
-                    </div>`);
+                    dayLines.push(`<div style="display:flex;justify-content:space-between;padding:3px 0;border-bottom:1px dashed rgba(128,128,128,.2)"><span>${x.n}: <b>${cnt.toLocaleString('ru-RU')}</b></span><span style="color:var(--grn)">+${pts.toLocaleString('ru-RU')}</span></div>`);
                 }
             });
 
-                        if (dayLines.length > 0) {
+            if (dayLines.length > 0) {
                 detailsHtml += `<div style="margin-bottom:8px"><div style="color:var(--acc);font-weight:700;margin-bottom:3px">${d.name} (${dayTotal.toLocaleString('ru-RU')} очк.)</div>${dayLines.join('')}</div>`;
             }
-       });
+        });
 
+        clanTotal += sum;
         if (!detailsHtml) detailsHtml = '<span style="color:var(--mut)">Игрок ещё не ввёл ни одного ресурса (везде 0).</span>';
+        return { ...row, sum, detailsHtml };
+    });
 
+    rows.sort((a, b) => b.sum - a.sum);
+
+    tb.innerHTML = `<tr style="background:rgba(255,107,0,.12);border-bottom:2px solid var(--acc)">
+        <td style="padding:10px 8px;font-weight:800;color:var(--acc)">🏆 ОБЩИЙ ПУЛ АЛЬЯНСА (${rows.length} чел.)</td>
+        <td style="padding:10px 8px;color:var(--grn);font-weight:800;font-size:1.05em">${clanTotal.toLocaleString('ru-RU')}</td>
+        <td style="padding:10px 8px;color:var(--mut);font-size:.82em">Топ по очкам</td>
+    </tr>`;
+
+    rows.forEach((row, idx) => {
+        const medals = ['🥇', '🥈', '🥉'];
+        const rank = medals[idx] || `#${idx + 1}`;
+        const nick = (row.data && row.data.nick) ? `<b>${row.data.nick}</b> <span style="color:var(--mut);font-size:.85em">(${row.email})</span>` : (row.email || 'Без email');
         const dt = new Date(row.updated_at).toLocaleString('ru-RU');
-                const nick = (row.data && row.data.nick) ? `<b>${row.data.nick}</b> (${row.email})` : (row.email || 'Без email');
-        tb.innerHTML += `<tr onclick="toggleDet(${idx})" style="border-bottom:1px solid rgba(128,128,128,.15);cursor:pointer"><td style="padding:8px">▶ ${nick}</td><td style="padding:8px;color:var(--grn);font-weight:700">${sum.toLocaleString('ru-RU')}</td><td style="padding:8px;color:var(--mut)">${dt}</td></tr><tr id="det_${idx}" style="display:none;background:rgba(142,36,170,.08)"><td colspan="3" style="padding:10px 14px;font-size:.88em">${detailsHtml}</td></tr>`;
+
+        tb.innerHTML += `<tr onclick="toggleDet(${idx})" style="border-bottom:1px solid rgba(128,128,128,.15);cursor:pointer">
+            <td style="padding:8px">${rank} ▶ ${nick}</td>
+            <td style="padding:8px;color:var(--grn);font-weight:700">${row.sum.toLocaleString('ru-RU')}</td>
+            <td style="padding:8px;color:var(--mut)">${dt}</td>
+        </tr>
+        <tr id="det_${idx}" style="display:none;background:rgba(142,36,170,.08)">
+            <td colspan="3" style="padding:10px 14px;font-size:.88em">${row.detailsHtml}</td>
+        </tr>`;
     });
 }
 function toggleDet(i) {
