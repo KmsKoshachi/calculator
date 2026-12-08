@@ -585,7 +585,10 @@ function boostEcg() {
 document.addEventListener('input', e => { if (e.target.classList.contains('sv')) boostEcg(); });
 document.addEventListener('click', e => { if (e.target.classList.contains('tab')) boostEcg(); });
 
-setDay('mon');
+const gameDayMap = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+const serverDate = new Date(Date.now() - 3 * 3600 * 1000);
+setDay(gameDayMap[serverDate.getDay()]);
+
 </script>
 </body>
 </html>
