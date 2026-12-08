@@ -70,7 +70,10 @@ body.light #sky{display:none}
 body.light .cam-hud,body.light .scanlines{display:none}
 @media(max-width:1180px){.cam-hud{position:static;margin-bottom:8px;justify-content:center}}
 .ecg.fast .ecg-line{animation-duration:.85s;filter:drop-shadow(0 0 9px #ff1744);stroke-width:2.8}
-
+.dust{position:absolute;background:#b2dfdb;border-radius:50%;opacity:0;box-shadow:0 0 4px rgba(178,223,219,.6);animation:floatDust var(--fd) ease-in-out infinite;animation-delay:var(--dl)}
+.ash{position:absolute;background:#78909c;border-radius:2px;opacity:0;animation:floatAsh var(--fd) linear infinite;animation-delay:var(--dl)}
+@keyframes floatDust{0%{opacity:0;transform:translate(0,0)}30%{opacity:.55}70%{opacity:.45}100%{opacity:0;transform:translate(14px,-55px)}}
+@keyframes floatAsh{0%{opacity:0;transform:translate(0,0) rotate(0deg)}25%{opacity:.4}75%{opacity:.3}100%{opacity:0;transform:translate(-18px,45px) rotate(180deg)}}
 </style>
 </head>
 <body>
@@ -584,6 +587,15 @@ function boostEcg() {
 }
 document.addEventListener('input', e => { if (e.target.classList.contains('sv')) boostEcg(); });
 document.addEventListener('click', e => { if (e.target.classList.contains('tab')) boostEcg(); });
+const skyEl = document.getElementById('sky');
+for (let i = 0; i < 22; i++) {
+    const p = document.createElement('div');
+    const isAsh = i % 3 === 0;
+    p.className = isAsh ? 'ash' : 'dust';
+    const sz = isAsh ? (Math.random() * 3 + 2) + 'px' : (Math.random() * 2.2 + 1) + 'px';
+    p.style.cssText = `width:${sz};height:${sz};top:${12+Math.random()*78}%;left:${34+Math.random()*32}%;--fd:${4.5+Math.random()*5}s;--dl:${Math.random()*4}s`;
+    skyEl.appendChild(p);
+}
 
 const gameDayMap = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
 const serverDate = new Date(Date.now() - 3 * 3600 * 1000);
