@@ -81,8 +81,9 @@ body.light .cam-hud,body.light .scanlines{display:none}
 @keyframes floatAsh{0%{opacity:0;transform:translate(0,0) rotate(0deg)}25%{opacity:.4}75%{opacity:.3}100%{opacity:0;transform:translate(-18px,45px) rotate(180deg)}}
     input:focus{outline:none;border-color:#80cbc4!important;box-shadow:0 0 12px rgba(128,203,196,.55),inset 0 0 4px rgba(128,203,196,.25);transition:.2s}
 input:hover:not(:focus){border-color:rgba(128,203,196,.45);transition:.2s}
-.fog{position:fixed;inset:auto 0 0 0;height:260px;z-index:-1;pointer-events:none;overflow:hidden}
-.fog-cloud{position:absolute;bottom:-40px;border-radius:50%;background:radial-gradient(circle,rgba(176,190,197,.18) 0%,rgba(128,203,196,.08) 45%,transparent 75%);filter:blur(26px);animation:cloudMove var(--dur) ease-in-out infinite alternate}
+.fog{position:fixed;inset:auto 0 0 0;height:280px;z-index:1;pointer-events:none;overflow:hidden}
+.fog-cloud{position:absolute;bottom:-50px;border-radius:50%;background:radial-gradient(circle,rgba(176,190,197,.26) 0%,rgba(128,203,196,.15) 45%,transparent 75%);filter:blur(24px);animation:cloudMove var(--dur) ease-in-out infinite alternate}
+ infinite alternate}
 body.light .fog{display:none}
 @keyframes cloudMove{0%{transform:translate(-6%,8px) scale(1)}100%{transform:translate(6%,-10px) scale(1.15)}}
 
