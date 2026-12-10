@@ -86,6 +86,11 @@ input:hover:not(:focus){border-color:rgba(128,203,196,.45);transition:.2s}
  infinite alternate}
 body.light .fog{display:none}
 @keyframes cloudMove{0%{transform:translate(-6%,8px) scale(1)}100%{transform:translate(6%,-10px) scale(1.15)}}
+.rank-1{background:linear-gradient(90deg,rgba(255,215,0,.16),transparent);border-left:3px solid #ffd700}
+.badge{font-size:.7em;padding:2px 6px;border-radius:4px;font-weight:800;margin-left:6px;letter-spacing:.6px;vertical-align:middle}
+.b-doc{background:rgba(255,23,68,.22);color:#ff5252;border:1px solid rgba(255,23,68,.45);box-shadow:0 0 8px rgba(255,23,68,.3)}
+.b-mad{background:rgba(255,107,0,.22);color:#ff9100;border:1px solid rgba(255,107,0,.4)}
+.b-pat{background:rgba(128,203,196,.15);color:#80cbc4;border:1px solid rgba(128,203,196,.3)}
 
 
 
@@ -531,14 +536,18 @@ async function loadAdmin() {
         const nick = (row.data && row.data.nick) ? `<b>${row.data.nick}</b> <span style="color:var(--mut);font-size:.85em">(${row.email})</span>` : (row.email || 'Без email');
         const dt = new Date(row.updated_at).toLocaleString('ru-RU');
 
-        tb.innerHTML += `<tr onclick="toggleDet(${idx})" style="border-bottom:1px solid rgba(128,128,128,.15);cursor:pointer">
-            <td style="padding:8px">${rank} ▶ ${nick}</td>
+               const rowCls = idx === 0 && row.sum > 0 ? 'class="rank-1"' : '';
+        const stBadge = row.sum >= 100000000 ? '<span class="badge b-doc">ГЛАВВРАЧ</span>' : row.sum >= 10000000 ? '<span class="badge b-mad">БУЙНЫЙ</span>' : '<span class="badge b-pat">ПАЦИЕНТ</span>';
+
+        tb.innerHTML += `<tr ${rowCls} onclick="toggleDet(${idx})" style="border-bottom:1px solid rgba(128,128,128,.15);cursor:pointer">
+            <td style="padding:8px">${rank} ▶ ${nick} ${stBadge}</td>
             <td style="padding:8px;color:var(--grn);font-weight:700">${row.sum.toLocaleString('ru-RU')}</td>
             <td style="padding:8px;color:var(--mut)">${dt}</td>
         </tr>
         <tr id="det_${idx}" style="display:none;background:rgba(142,36,170,.08)">
             <td colspan="3" style="padding:10px 14px;font-size:.88em">${row.detailsHtml}</td>
         </tr>`;
+
     });
 }
 function toggleDet(i) {
