@@ -81,11 +81,11 @@ body.light .cam-hud,body.light .scanlines{display:none}
 @keyframes floatAsh{0%{opacity:0;transform:translate(0,0) rotate(0deg)}25%{opacity:.4}75%{opacity:.3}100%{opacity:0;transform:translate(-18px,45px) rotate(180deg)}}
     input:focus{outline:none;border-color:#80cbc4!important;box-shadow:0 0 12px rgba(128,203,196,.55),inset 0 0 4px rgba(128,203,196,.25);transition:.2s}
 input:hover:not(:focus){border-color:rgba(128,203,196,.45);transition:.2s}
-.fog{position:fixed;left:-10%;right:-10%;bottom:0;height:220px;z-index:0;pointer-events:none;background:linear-gradient(to top,rgba(128,203,196,.18) 0%,rgba(55,71,79,.16) 45%,transparent 100%);filter:blur(8px)}
-.fog::before,.fog::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 20% 95%,rgba(128,203,196,.28),transparent 60%),radial-gradient(ellipse at 80% 95%,rgba(178,223,219,.24),transparent 60%);animation:fogDrift 8s ease-in-out infinite alternate}
-.fog::after{background:radial-gradient(ellipse at 50% 100%,rgba(128,203,196,.22),transparent 65%);animation-duration:12s;animation-direction:alternate-reverse}
+.fog{position:fixed;inset:auto 0 0 0;height:260px;z-index:-1;pointer-events:none;overflow:hidden}
+.fog-cloud{position:absolute;bottom:-40px;border-radius:50%;background:radial-gradient(circle,rgba(176,190,197,.18) 0%,rgba(128,203,196,.08) 45%,transparent 75%);filter:blur(26px);animation:cloudMove var(--dur) ease-in-out infinite alternate}
 body.light .fog{display:none}
-@keyframes fogDrift{0%{transform:translateX(-4%) scaleY(1)}100%{transform:translateX(4%) scaleY(1.18)}}
+@keyframes cloudMove{0%{transform:translate(-6%,8px) scale(1)}100%{transform:translate(6%,-10px) scale(1.15)}}
+
 
 
 </style>
@@ -93,7 +93,14 @@ body.light .fog{display:none}
 <body>
    <div class="scanlines"></div>
 <div class="cam-hud"><span class="rec-dot"></span><span>REC | КАМ-04: ПАЛАТА РЕАБИЛИТАЦИИ</span><span id="camTime"></span></div>
-<div class="fog"></div>
+<div class="fog">
+    <div class="fog-cloud" style="left:-5%;width:45vw;height:180px;--dur:11s"></div>
+    <div class="fog-cloud" style="left:25%;width:50vw;height:210px;--dur:15s;animation-delay:-4s"></div>
+    <div class="fog-cloud" style="right:-5%;width:45vw;height:175px;--dur:13s;animation-delay:-7s"></div>
+    <div class="fog-cloud" style="left:10%;width:35vw;height:140px;bottom:-20px;--dur:9s;animation-delay:-2s"></div>
+    <div class="fog-cloud" style="right:15%;width:38vw;height:150px;bottom:-25px;--dur:14s;animation-delay:-5s"></div>
+</div>
+
 
 
 <div id="sky">
