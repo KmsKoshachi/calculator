@@ -81,12 +81,17 @@ body.light .cam-hud,body.light .scanlines{display:none}
 @keyframes floatAsh{0%{opacity:0;transform:translate(0,0) rotate(0deg)}25%{opacity:.4}75%{opacity:.3}100%{opacity:0;transform:translate(-18px,45px) rotate(180deg)}}
     input:focus{outline:none;border-color:#80cbc4!important;box-shadow:0 0 12px rgba(128,203,196,.55),inset 0 0 4px rgba(128,203,196,.25);transition:.2s}
 input:hover:not(:focus){border-color:rgba(128,203,196,.45);transition:.2s}
+.fog{position:fixed;left:0;right:0;bottom:0;height:180px;z-index:-1;pointer-events:none;background:linear-gradient(to top,rgba(11,13,18,.95) 0%,rgba(28,37,38,.45) 45%,transparent 100%)}
+.fog::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 100%,rgba(128,203,196,.12),transparent 65%),radial-gradient(ellipse at 70% 100%,rgba(128,203,196,.1),transparent 65%);animation:fogDrift 9s ease-in-out infinite alternate}
+body.light .fog{display:none}
+@keyframes fogDrift{0%{transform:translateX(-3%) scaleY(1)}100%{transform:translateX(3%) scaleY(1.12)}}
 
 </style>
 </head>
 <body>
    <div class="scanlines"></div>
 <div class="cam-hud"><span class="rec-dot"></span><span>REC | КАМ-04: ПАЛАТА РЕАБИЛИТАЦИИ</span><span id="camTime"></span></div>
+<div class="fog"></div>
 
 
 <div id="sky">
