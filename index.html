@@ -81,10 +81,12 @@ body.light .cam-hud,body.light .scanlines{display:none}
 @keyframes floatAsh{0%{opacity:0;transform:translate(0,0) rotate(0deg)}25%{opacity:.4}75%{opacity:.3}100%{opacity:0;transform:translate(-18px,45px) rotate(180deg)}}
     input:focus{outline:none;border-color:#80cbc4!important;box-shadow:0 0 12px rgba(128,203,196,.55),inset 0 0 4px rgba(128,203,196,.25);transition:.2s}
 input:hover:not(:focus){border-color:rgba(128,203,196,.45);transition:.2s}
-.fog{position:fixed;left:0;right:0;bottom:0;height:180px;z-index:-1;pointer-events:none;background:linear-gradient(to top,rgba(11,13,18,.95) 0%,rgba(28,37,38,.45) 45%,transparent 100%)}
-.fog::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 100%,rgba(128,203,196,.12),transparent 65%),radial-gradient(ellipse at 70% 100%,rgba(128,203,196,.1),transparent 65%);animation:fogDrift 9s ease-in-out infinite alternate}
+.fog{position:fixed;left:-10%;right:-10%;bottom:0;height:220px;z-index:0;pointer-events:none;background:linear-gradient(to top,rgba(128,203,196,.18) 0%,rgba(55,71,79,.16) 45%,transparent 100%);filter:blur(8px)}
+.fog::before,.fog::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 20% 95%,rgba(128,203,196,.28),transparent 60%),radial-gradient(ellipse at 80% 95%,rgba(178,223,219,.24),transparent 60%);animation:fogDrift 8s ease-in-out infinite alternate}
+.fog::after{background:radial-gradient(ellipse at 50% 100%,rgba(128,203,196,.22),transparent 65%);animation-duration:12s;animation-direction:alternate-reverse}
 body.light .fog{display:none}
-@keyframes fogDrift{0%{transform:translateX(-3%) scaleY(1)}100%{transform:translateX(3%) scaleY(1.12)}}
+@keyframes fogDrift{0%{transform:translateX(-4%) scaleY(1)}100%{transform:translateX(4%) scaleY(1.18)}}
+
 
 </style>
 </head>
