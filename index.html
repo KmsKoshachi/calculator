@@ -490,7 +490,7 @@ function toggleAdmin() {
 async function loadAdmin() {
     const tb = document.getElementById('admTable');
     tb.innerHTML = '<tr><td colspan="3" style="padding:8px">Загрузка...</td></tr>';
-    const { data, error } = await sb.from('user_progress').select('email, data, updated_at');
+   const { data, error } = await sb.from('user_progress').select('user_id, email, data, updated_at');
     if (error) return tb.innerHTML = `<tr><td colspan="3" style="color:red">${error.message}</td></tr>`;
 
     let clanTotal = 0;
@@ -542,7 +542,10 @@ async function loadAdmin() {
         tb.innerHTML += `<tr ${rowCls} onclick="toggleDet(${idx})" style="border-bottom:1px solid rgba(128,128,128,.15);cursor:pointer">
             <td style="padding:8px">${rank} ▶ ${nick} ${stBadge}</td>
             <td style="padding:8px;color:var(--grn);font-weight:700">${row.sum.toLocaleString('ru-RU')}</td>
-            <td style="padding:8px;color:var(--mut)">${dt}</td>
+            <td style="padding:8px;color:var(--mut);display:flex;align-items:center;justify-content:space-between;gap:8px">
+    <span>${dt}</span>
+    <button onclick="event.stopPropagation();resetOne('${row.user_id}','${(row.data?.nick || row.email || '').replace(/'/g, '')}')" style="background:#d32f2f;padding:3px 8px;font-size:.8em;border-radius:4px">Сброс</button>
+</td>
         </tr>
         <tr id="det_${idx}" style="display:none;background:rgba(142,36,170,.08)">
             <td colspan="3" style="padding:10px 14px;font-size:.88em">${row.detailsHtml}</td>
@@ -564,6 +567,14 @@ async function resetAllWeek() {
     clrT();
     loadAdmin();
     alert('Новая неделя начата — очки у всех игроков обнулены!');
+}
+async function resetOne(uid, name) {
+    if (!confirm(`Обнулить очки у игрока ${name}? (Игровой ник сохранится)`)) return;
+    const { data } = await sb.from('user_progress').select('data').eq('user_id', uid).single();
+    const cleanData = data?.data?.nick ? { nick: data.data.nick } : {};
+    await sb.from('user_progress').update({ data: cleanData, updated_at: new Date().toISOString() }).eq('user_id', uid);
+    if (curUser && curUser.id === uid) clrT();
+    loadAdmin();
 }
 
 sb.auth.onAuthStateChange(async (e, s) => {
