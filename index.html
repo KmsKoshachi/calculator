@@ -492,6 +492,8 @@ async function loadAdmin() {
     tb.innerHTML = '<tr><td colspan="3" style="padding:8px">Загрузка...</td></tr>';
    const { data, error } = await sb.from('user_progress').select('user_id, email, data, updated_at');
     if (error) return tb.innerHTML = `<tr><td colspan="3" style="color:red">${error.message}</td></tr>`;
+const isAdm = curUser && curUser.email === ADMIN_EMAIL;
+document.querySelector('#adminPanel button[onclick="resetAllWeek()"]').style.display = isAdm ? 'inline-block' : 'none';
 
     let clanTotal = 0;
     const rows = data.map(row => {
@@ -533,7 +535,10 @@ async function loadAdmin() {
     rows.forEach((row, idx) => {
         const medals = ['🥇', '🥈', '🥉'];
         const rank = medals[idx] || `#${idx + 1}`;
-        const nick = (row.data && row.data.nick) ? `<b>${row.data.nick}</b> <span style="color:var(--mut);font-size:.85em">(${row.email})</span>` : (row.email || 'Без email');
+        const emailTag = isAdm && row.email ? ` <span style="color:var(--mut);font-size:.85em">(${row.email})</span>` : '';
+const nick = (row.data && row.data.nick) ? `<b>${row.data.nick}</b>${emailTag}` : (isAdm ? (row.email || 'Без email') : `Пациент #${idx + 1}`);
+const resetBtn = isAdm ? `<button onclick="event.stopPropagation();resetOne('${row.user_id}','${(row.data?.nick || row.email || '').replace(/'/g, '')}')" style="background:#d32f2f;padding:3px 8px;font-size:.8em;border-radius:4px">Сброс</button>` : '';
+
         const dt = new Date(row.updated_at).toLocaleString('ru-RU');
 
                const rowCls = idx === 0 && row.sum > 0 ? 'class="rank-1"' : '';
@@ -544,7 +549,8 @@ async function loadAdmin() {
             <td style="padding:8px;color:var(--grn);font-weight:700">${row.sum.toLocaleString('ru-RU')}</td>
             <td style="padding:8px;color:var(--mut);display:flex;align-items:center;justify-content:space-between;gap:8px">
     <span>${dt}</span>
-    <button onclick="event.stopPropagation();resetOne('${row.user_id}','${(row.data?.nick || row.email || '').replace(/'/g, '')}')" style="background:#d32f2f;padding:3px 8px;font-size:.8em;border-radius:4px">Сброс</button>
+    ${resetBtn}
+
 </td>
         </tr>
         <tr id="det_${idx}" style="display:none;background:rgba(142,36,170,.08)">
@@ -581,7 +587,7 @@ sb.auth.onAuthStateChange(async (e, s) => {
     user = s ? s.user : null;
     document.getElementById('aBox').style.display = user ? 'none' : 'flex';
     document.getElementById('uBox').style.display = user ? 'flex' : 'none';
-    document.getElementById('admBtn').style.display = (user && user.email === ADMIN_EMAIL) ? 'inline-block' : 'none';
+    document.getElementById('admBtn').style.display = user ? 'inline-block' : 'none';
     if (!user) document.getElementById('adminPanel').style.display = 'none';
     if (user) {
         document.getElementById('uEm').innerText = user.email;
